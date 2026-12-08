@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Chatuni ❤️</title>
+<title>Vibath ❤️ Chatuni</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
@@ -12,90 +12,72 @@
 body{
  margin:0;
  font-family:'Noto Sans Sinhala',sans-serif;
- color:#fff;
+ color:white;
  text-align:center;
- background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffc3a0);
+ background:linear-gradient(135deg,#ff416c,#ff758c,#ffb6c1);
  min-height:100vh;
  overflow-x:hidden;
 }
 .screen{
  display:none;
  min-height:100vh;
- padding:45px 18px 35px;
+ padding:35px 16px;
  align-items:center;
  justify-content:center;
  flex-direction:column;
- position:relative;
 }
-.screen.active{display:flex;animation:appear 1s ease}
-@keyframes appear{
+.screen.active{display:flex;animation:fade 1s ease}
+@keyframes fade{
  from{opacity:0;transform:translateY(20px)}
  to{opacity:1;transform:translateY(0)}
 }
-h1{font-size:clamp(28px,7vw,43px);margin:12px 0}
-h2{font-size:clamp(22px,5vw,30px)}
+h1{font-size:clamp(27px,7vw,43px)}
+h2{font-size:clamp(21px,5vw,29px)}
 p{line-height:2;font-size:16px}
-.heart{font-size:65px;animation:heartbeat 1.2s infinite}
-@keyframes heartbeat{
- 0%,100%{transform:scale(1)}
+.heart{font-size:65px;animation:beat 1.2s infinite}
+@keyframes beat{
  50%{transform:scale(1.2)}
 }
 .card{
- background:rgba(255,255,255,.19);
- border:1px solid rgba(255,255,255,.4);
- backdrop-filter:blur(12px);
- border-radius:25px;
- padding:25px 20px;
  width:min(100%,520px);
- box-shadow:0 12px 35px #8d164a35;
+ padding:24px 18px;
+ border-radius:25px;
+ background:rgba(255,255,255,.2);
+ border:1px solid rgba(255,255,255,.5);
+ box-shadow:0 10px 35px #9c174b40;
+ backdrop-filter:blur(10px);
 }
 button{
+ padding:13px 23px;
+ margin:9px;
  border:0;
  border-radius:30px;
- padding:13px 24px;
- margin:9px;
- background:#fff;
- color:#e83e72;
+ background:white;
+ color:#e82e70;
  font-family:inherit;
- font-size:16px;
- font-weight:700;
- cursor:pointer;
- box-shadow:0 5px 15px #8d164a30;
- transition:.25s;
-}
-button:active{transform:scale(.94)}
-button:hover{transform:translateY(-3px)}
-.primary{background:#e92e70;color:white}
-.small{font-size:13px;opacity:.9}
-.letter{
- text-align:left;
- white-space:pre-line;
- line-height:2.1;
  font-size:15px;
-}
-.gift{
- font-size:100px;
+ font-weight:bold;
  cursor:pointer;
- animation:bounce 1.5s infinite;
 }
+.primary{background:#e92e70;color:white}
+.letter{text-align:left;line-height:2.1;white-space:pre-line}
+.gift{font-size:100px;animation:bounce 1.4s infinite;cursor:pointer}
 @keyframes bounce{
- 0%,100%{transform:translateY(0)}
  50%{transform:translateY(-15px)}
 }
 .gallery{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:12px;
- width:100%;
  margin-top:15px;
 }
 .gallery img{
  width:100%;
  height:190px;
  object-fit:cover;
- border-radius:17px;
  border:3px solid white;
- box-shadow:0 5px 15px #7b164533;
+ border-radius:17px;
+ background:#fff4;
 }
 video{
  width:100%;
@@ -104,10 +86,9 @@ video{
  margin-top:15px;
  background:#000;
 }
-#noBtn{position:relative}
 .floating{
  position:fixed;
- top:-30px;
+ top:-40px;
  z-index:5;
  pointer-events:none;
  animation:fall linear forwards;
@@ -115,18 +96,16 @@ video{
 @keyframes fall{
  to{transform:translateY(110vh) rotate(360deg);opacity:0}
 }
-.glow{
- text-shadow:0 0 12px #fff,0 0 25px #ff006a;
-}
+.glow{text-shadow:0 0 12px white,0 0 25px #ff006a}
+footer{font-size:12px;margin-top:20px}
 #fireworks{
  position:fixed;
  inset:0;
  width:100%;
  height:100%;
- pointer-events:none;
  z-index:10;
+ pointer-events:none;
 }
-footer{font-size:12px;margin-top:22px;opacity:.8}
 </style>
 </head>
 
@@ -134,26 +113,25 @@ footer{font-size:12px;margin-top:22px;opacity:.8}
 
 <canvas id="fireworks"></canvas>
 
-<!-- Optional background music: upload music.mp3 to the same folder -->
 <audio id="music" loop>
  <source src="music.mp3" type="audio/mpeg">
 </audio>
 
-<!-- SCREEN 1 -->
+<!-- 1. OPENING -->
 <section class="screen active" id="s1">
  <div class="heart">❤️</div>
  <h1 class="glow">Vibath ❤️ Chatuni</h1>
  <div class="card">
-  <h2>මගේ ආදරණීය චතුනිට... 🌹</h2>
-  <p>ඔයා වෙනුවෙන් පුංචි Surprise එකක් තියෙනවා.</p>
-  <p>මේක හදවතින්ම ඔයාටයි මගේ වදිරී... 🥺💕</p>
+  <h2>මගේ ආදරණීය චතුනිට 🌹</h2>
+  <p>ඔයා වෙනුවෙන් මගේ හදවතින්ම හදපු පුංචි තෑග්ගක්...</p>
+  <p>මගේ වදිරී... 🥺💕</p>
   <button class="primary" onclick="go(2)">විවෘත කරන්න ❤️</button>
  </div>
  <button onclick="toggleMusic()">🎵 Music On / Off</button>
- <footer>Made with love by Vibath 💗</footer>
+ <footer>Made with love by Vibath ❤️</footer>
 </section>
 
-<!-- SCREEN 2 -->
+<!-- 2. LOVE LETTER -->
 <section class="screen" id="s2">
  <div class="heart">💌</div>
  <h1>මගේ ආදර ලිපිය</h1>
@@ -182,7 +160,7 @@ Vibath ❤️
  <button class="primary" onclick="go(3)">ඊළඟ Surprise එක 🎁</button>
 </section>
 
-<!-- SCREEN 3 -->
+<!-- 3. GIFT -->
 <section class="screen" id="s3">
  <div class="heart">🎁</div>
  <h1>ඔයාට පුංචි තෑග්ගක්!</h1>
@@ -194,7 +172,7 @@ Vibath ❤️
  <button class="primary" onclick="go(4)">ඊළඟට යමු 💕</button>
 </section>
 
-<!-- SCREEN 4 -->
+<!-- 4. LOVE GAME -->
 <section class="screen" id="s4">
  <div class="heart">🥰</div>
  <h1>මගේ වදිරී...</h1>
@@ -207,7 +185,7 @@ Vibath ❤️
  </div>
 </section>
 
-<!-- SCREEN 5 -->
+<!-- 5. CELEBRATION -->
 <section class="screen" id="s5">
  <div class="heart">💖</div>
  <h1 class="glow">මමත් ඔයාට ගොඩක් ආදරෙයි!</h1>
@@ -219,28 +197,31 @@ Vibath ❤️
  <button class="primary" onclick="go(6)">අපේ මතක බලමු 📸</button>
 </section>
 
-<!-- SCREEN 6 -->
+<!-- 6. PHOTOS AND VIDEO -->
 <section class="screen" id="s6">
  <div class="heart">📸</div>
  <h1>අපේ ලස්සන මතක ❤️</h1>
  <div class="card">
   <p>මේ හැම පින්තූරයකම මට වටින මතකයක් තියෙනවා. 🥺</p>
+
   <div class="gallery">
-   <img src="photo1.jpg" alt="අපේ මතකය 1">
-   <img src="photo2.jpg" alt="අපේ මතකය 2">
-   <img src="photo3.jpg" alt="අපේ මතකය 3">
-   <img src="photo4.jpg" alt="අපේ මතකය 4">
+   <img src="IMG-20261104-WA0007.jpg" alt="අපේ මතකය 1">
+   <img src="IMG-20261129-WA0019.jpg" alt="අපේ මතකය 2">
+   <img src="IMG-20261204-WA0017.jpg" alt="අපේ මතකය 3">
+   <img src="IMG-20261204-WA0103.jpg" alt="අපේ මතකය 4">
   </div>
+
   <h2>අපේ පුංචි Video එක 🎬</h2>
+
   <video controls playsinline preload="metadata">
-   <source src="love-video.mp4" type="video/mp4">
-   ඔයාගේ Browser එකට මේ Video එක Play කරන්න බැහැ.
+   <source src="2026-11-27-100231722.mp4" type="video/mp4">
+   Video එක Play කරන්න බැහැ.
   </video>
  </div>
  <button class="primary" onclick="go(7)">අන්තිම Surprise එක 💗</button>
 </section>
 
-<!-- SCREEN 7 -->
+<!-- 7. FINAL -->
 <section class="screen" id="s7">
  <div class="heart">💍</div>
  <h1 class="glow">මගේ වදිරීට...</h1>
@@ -262,10 +243,12 @@ Vibath ❤️
 
 <script>
 function go(n){
- document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
  document.getElementById('s'+n).classList.add('active');
  window.scrollTo(0,0);
- if(n===5) startFireworks();
+ if(n===5)startFireworks();
 }
 
 function revealGift(){
@@ -275,10 +258,11 @@ function revealGift(){
 
 function moveNo(){
  const b=document.getElementById('noBtn');
- const x=Math.random()*160-80;
- const y=Math.random()*100-50;
+ const x=Math.random()*140-70;
+ const y=Math.random()*90-45;
  b.style.transform=`translate(${x}px,${y}px)`;
- document.getElementById('answer').innerText='අනේ ඔය බොරු නේද? 😂❤️';
+ document.getElementById('answer').innerText=
+ 'අනේ ඔය බොරු නේද? 😂❤️';
 }
 
 function yesAnswer(){
@@ -291,8 +275,8 @@ let musicOn=false;
 function toggleMusic(){
  const m=document.getElementById('music');
  if(!musicOn){
-  m.play().then(()=>{musicOn=true}).catch(()=>{
-   alert('Music එක Play කරන්න නැවත Button එක ඔබන්න. music.mp3 ගොනුව Upload කර තිබිය යුතුයි.');
+  m.play().then(()=>musicOn=true).catch(()=>{
+   alert('Music එක Play කරන්න නැවත උත්සාහ කරන්න.');
   });
  }else{
   m.pause();
@@ -318,6 +302,7 @@ setInterval(createFalling,550);
 const canvas=document.getElementById('fireworks');
 const ctx=canvas.getContext('2d');
 let particles=[];
+
 function resizeCanvas(){
  canvas.width=window.innerWidth;
  canvas.height=window.innerHeight;
@@ -338,16 +323,20 @@ function burst(x,y){
   });
  }
 }
+
 function startFireworks(){
- for(let i=0;i<5;i++){
+ for(let i=0;i<7;i++){
   setTimeout(()=>{
-   burst(Math.random()*canvas.width,Math.random()*canvas.height*.6);
+   burst(Math.random()*canvas.width,
+   Math.random()*canvas.height*.6);
   },i*350);
  }
 }
+
 function animateFireworks(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
- particles.forEach((p,i)=>{
+ for(let i=particles.length-1;i>=0;i--){
+  const p=particles[i];
   p.x+=p.vx;
   p.y+=p.vy;
   p.vy+=.035;
@@ -357,7 +346,7 @@ function animateFireworks(){
   ctx.fillStyle=`hsla(${Math.random()*360},100%,70%,${p.life/70})`;
   ctx.fill();
   if(p.life<=0)particles.splice(i,1);
- });
+ }
  requestAnimationFrame(animateFireworks);
 }
 animateFireworks();
