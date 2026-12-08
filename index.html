@@ -4,107 +4,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vibath ❤️ Chatuni</title>
+<meta name="theme-color" content="#ff477e">
+<title>Vibath ❤️ Chatuni - Forever Love</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
 body{
- margin:0;
  font-family:'Noto Sans Sinhala',sans-serif;
+ min-height:100vh;
  color:white;
  text-align:center;
- background:linear-gradient(135deg,#ff416c,#ff758c,#ffb6c1);
- min-height:100vh;
+ background:linear-gradient(135deg,#ff416c,#ff758c,#ffb6c1,#ffc3a0);
+ background-size:300% 300%;
+ animation:bgMove 12s ease infinite;
  overflow-x:hidden;
 }
+
+@keyframes bgMove{
+ 0%{background-position:0% 50%}
+ 50%{background-position:100% 50%}
+ 100%{background-position:0% 50%}
+}
+
 .screen{
  display:none;
  min-height:100vh;
- padding:35px 16px;
+ padding:75px 17px 45px;
  align-items:center;
  justify-content:center;
  flex-direction:column;
+ position:relative;
+ z-index:1;
 }
-.screen.active{display:flex;animation:fade 1s ease}
-@keyframes fade{
- from{opacity:0;transform:translateY(20px)}
+
+.screen.active{
+ display:flex;
+ animation:pageIn .8s ease;
+}
+
+@keyframes pageIn{
+ from{opacity:0;transform:translateY(25px)}
  to{opacity:1;transform:translateY(0)}
 }
-h1{font-size:clamp(27px,7vw,43px)}
-h2{font-size:clamp(21px,5vw,29px)}
-p{line-height:2;font-size:16px}
-.heart{font-size:65px;animation:beat 1.2s infinite}
-@keyframes beat{
+
+h1{
+ font-size:clamp(28px,8vw,45px);
+ margin:15px 0;
+ text-shadow:0 4px 15px #9b174b55;
+}
+
+h2{font-size:clamp(21px,5vw,30px);margin:12px 0}
+
+p{font-size:16px;line-height:2;margin:10px 0}
+
+.card{
+ width:min(100%,540px);
+ padding:25px 20px;
+ border-radius:27px;
+ background:rgba(255,255,255,.20);
+ border:1px solid rgba(255,255,255,.45);
+ backdrop-filter:blur(13px);
+ box-shadow:0 15px 40px #9d164a40;
+}
+
+.heart{
+ font-size:68px;
+ animation:heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat{
+ 0%,100%{transform:scale(1)}
  50%{transform:scale(1.2)}
 }
-.card{
- width:min(100%,520px);
- padding:24px 18px;
- border-radius:25px;
- background:rgba(255,255,255,.2);
- border:1px solid rgba(255,255,255,.5);
- box-shadow:0 10px 35px #9c174b40;
- backdrop-filter:blur(10px);
-}
+
 button{
- padding:13px 23px;
- margin:9px;
  border:0;
- border-radius:30px;
- background:white;
- color:#e82e70;
+ border-radius:35px;
+ padding:14px 24px;
+ margin:9px;
  font-family:inherit;
  font-size:15px;
- font-weight:bold;
+ font-weight:700;
+ color:#e72e70;
+ background:white;
  cursor:pointer;
+ box-shadow:0 6px 20px #94174435;
+ transition:.3s;
 }
-.primary{background:#e92e70;color:white}
-.letter{text-align:left;line-height:2.1;white-space:pre-line}
-.gift{font-size:100px;animation:bounce 1.4s infinite;cursor:pointer}
-@keyframes bounce{
- 50%{transform:translateY(-15px)}
+
+button:active{transform:scale(.94)}
+
+button:hover{transform:translateY(-3px)}
+
+.primary{
+ background:linear-gradient(135deg,#ff1765,#c91b70);
+ color:white;
 }
+
+.glow{
+ text-shadow:0 0 12px white,0 0 25px #ff1765;
+}
+
+.letter{
+ text-align:left;
+ line-height:2.2;
+ white-space:pre-line;
+}
+
+.gift{
+ font-size:105px;
+ cursor:pointer;
+ animation:giftMove 1.5s infinite;
+}
+
+@keyframes giftMove{
+ 0%,100%{transform:translateY(0) rotate(-5deg)}
+ 50%{transform:translateY(-15px) rotate(5deg)}
+}
+
 .gallery{
  display:grid;
  grid-template-columns:1fr 1fr;
  gap:12px;
- margin-top:15px;
+ margin-top:18px;
 }
+
 .gallery img{
  width:100%;
- height:190px;
+ height:210px;
  object-fit:cover;
+ border-radius:18px;
  border:3px solid white;
- border-radius:17px;
- background:#fff4;
+ box-shadow:0 8px 20px #8c164a50;
+ transition:.4s;
 }
+
+.gallery img:hover{transform:scale(1.04)}
+
 video{
  width:100%;
- max-height:350px;
- border-radius:18px;
- margin-top:15px;
+ max-height:400px;
+ margin-top:18px;
+ border-radius:20px;
  background:#000;
+ border:3px solid white;
 }
+
 .floating{
  position:fixed;
- top:-40px;
- z-index:5;
+ top:-45px;
+ z-index:20;
  pointer-events:none;
  animation:fall linear forwards;
 }
+
 @keyframes fall{
- to{transform:translateY(110vh) rotate(360deg);opacity:0}
+ to{
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
 }
-.glow{text-shadow:0 0 12px white,0 0 25px #ff006a}
-footer{font-size:12px;margin-top:20px}
+
 #fireworks{
  position:fixed;
  inset:0;
  width:100%;
  height:100%;
- z-index:10;
  pointer-events:none;
+ z-index:15;
+}
+
+.music-control{
+ position:fixed;
+ top:12px;
+ right:12px;
+ z-index:100;
+ border:2px solid white;
+ background:#d91c65;
+ color:white;
+ padding:11px 15px;
+ box-shadow:0 5px 18px #0003;
+}
+
+.music-status{
+ position:fixed;
+ top:17px;
+ left:12px;
+ z-index:100;
+ background:#ffffff30;
+ padding:8px 12px;
+ border-radius:25px;
+ font-size:12px;
+ backdrop-filter:blur(8px);
+}
+
+footer{
+ margin-top:25px;
+ font-size:13px;
+ opacity:.9;
+}
+
+@media(max-width:380px){
+ .gallery img{height:155px}
+ .card{padding:20px 14px}
+ button{padding:12px 18px}
 }
 </style>
 </head>
@@ -113,29 +221,52 @@ footer{font-size:12px;margin-top:20px}
 
 <canvas id="fireworks"></canvas>
 
-<audio id="music" loop>
- <source src="music.mp3" type="audio/mpeg">
+<!-- BACKGROUND SONG -->
+<audio id="music" loop preload="auto">
+ <source src="song.mp3" type="audio/mpeg">
 </audio>
 
-<!-- 1. OPENING -->
+<div class="music-status" id="musicStatus">🎵 Music Ready</div>
+<button class="music-control" id="musicButton" onclick="toggleMusic()">🎵 Music ON</button>
+
+<!-- PAGE 1 -->
 <section class="screen active" id="s1">
+
  <div class="heart">❤️</div>
+
  <h1 class="glow">Vibath ❤️ Chatuni</h1>
+
  <div class="card">
   <h2>මගේ ආදරණීය චතුනිට 🌹</h2>
-  <p>ඔයා වෙනුවෙන් මගේ හදවතින්ම හදපු පුංචි තෑග්ගක්...</p>
-  <p>මගේ වදිරී... 🥺💕</p>
-  <button class="primary" onclick="go(2)">විවෘත කරන්න ❤️</button>
+
+  <p>
+   මේ පුංචි Website එක ඔයා වෙනුවෙන්මයි.
+
+   මගේ හිතේ තියෙන ආදරේ ඔයාට කියන්න
+   මම හදපු පුංචි තෑග්ගක්... 🥺❤️
+  </p>
+
+  <h2>මගේ වදිරී... 💕</h2>
+
+  <button class="primary" onclick="startLove()">
+   Open My Love Gift ❤️
+  </button>
+
+  <p class="small">Music එකත් මේ Button එක ඔබද්දී පටන් ගනී 🎵</p>
  </div>
- <button onclick="toggleMusic()">🎵 Music On / Off</button>
- <footer>Made with love by Vibath ❤️</footer>
+
+ <footer>Made with endless love by Vibath 💗</footer>
 </section>
 
-<!-- 2. LOVE LETTER -->
+<!-- PAGE 2 -->
 <section class="screen" id="s2">
+
  <div class="heart">💌</div>
+
  <h1>මගේ ආදර ලිපිය</h1>
+
  <div class="card letter">
+
 මගේ ආදරණීය චතුනි,
 
 ඔයා මගේ ජීවිතයට ආපු දවසේ ඉඳන් මගේ ලෝකය තවත් ලස්සන වුණා.
@@ -146,210 +277,388 @@ footer{font-size:12px;margin-top:20px}
 
 ඒ නම කියද්දිත් මට දැනෙන්නේ පුදුම ආදරයක්.
 
-හැමදාම ඔයාගේ හිනාව රැකගන්න මට ඕනේ. ඔයා සතුටින් ඉන්නවා දකින්න මට ඕනේ.
+හැමදාම ඔයාගේ හිනාව රැකගන්න මට ඕනේ.
 
-අපි අතර මොන දේවල් ආවත් මගේ හිතේ ඔයාට තියෙන ආදරේ ලස්සනට තියාගන්න මං කැමතියි.
+ඔයා සතුටින් ඉන්නවා දකින්න මට ඕනේ.
 
 ඔයා මට විශේෂයි. ගොඩක් විශේෂයි.
 
 ආදරෙයි මගේ වදිරී... ❤️🌹
 
-ඔයාගේ,
+ඔයාගේ ආදරණීය,
 Vibath ❤️
+
  </div>
- <button class="primary" onclick="go(3)">ඊළඟ Surprise එක 🎁</button>
+
+ <button class="primary" onclick="go(3)">ඊළඟට යමු 🎁</button>
 </section>
 
-<!-- 3. GIFT -->
+<!-- PAGE 3 -->
 <section class="screen" id="s3">
+
  <div class="heart">🎁</div>
+
  <h1>ඔයාට පුංචි තෑග්ගක්!</h1>
+
  <div class="card">
-  <p>මේ තෑග්ග ඇතුළේ තියෙන්නේ මගේ හිතේ තියෙන ආදරේ. ❤️</p>
-  <div class="gift" onclick="revealGift()">🎁</div>
-  <h2 id="giftText">තෑග්ග විවෘත කරන්න Touch කරන්න! 💝</h2>
+  <p>මේ තෑග්ග ඇතුළේ තියෙන්නේ මගේ හදවතේ ආදරේ. ❤️</p>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+
+  <h2 id="giftText">තෑග්ග Open කරන්න Touch කරන්න 💝</h2>
  </div>
- <button class="primary" onclick="go(4)">ඊළඟට යමු 💕</button>
+
+ <button class="primary" onclick="go(4)">තවත් Surprise එකක් 💕</button>
 </section>
 
-<!-- 4. LOVE GAME -->
+<!-- PAGE 4 -->
 <section class="screen" id="s4">
+
  <div class="heart">🥰</div>
+
  <h1>මගේ වදිරී...</h1>
+
  <div class="card">
+
   <h2>ඔයා මට ආදරෙයිද? ❤️</h2>
+
   <p>හිතලා උත්තරයක් දෙන්න හොඳේ! 😁</p>
+
   <button class="primary" onclick="yesAnswer()">ඔව් අනේ! ❤️</button>
-  <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">නෑ 😜</button>
+
+  <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">නෑ 😜</button>
+
   <p id="answer"></p>
+
  </div>
 </section>
 
-<!-- 5. CELEBRATION -->
+<!-- PAGE 5 -->
 <section class="screen" id="s5">
+
  <div class="heart">💖</div>
+
  <h1 class="glow">මමත් ඔයාට ගොඩක් ආදරෙයි!</h1>
+
  <div class="card">
+
   <h2>චතුනි ❤️ Vibath</h2>
-  <p>ඔයාගේ හිනාව හැමදාමත් මේ වගේම ලස්සනට තියෙන්න ඕනේ! 🌹</p>
-  <p>මගේ හදවතේ විශේෂම තැන ඔයාටයි. 💗</p>
+
+  <p>
+   ඔයාගේ හිනාව හැමදාමත් මේ වගේම ලස්සනට තියෙන්න ඕනේ.
+
+   මගේ හදවතේ විශේෂම තැන ඔයාටයි.
+
+   ඔයා මගේ ලස්සනම මතකයක්. 🌹
+  </p>
+
+  <h1>❤️ Forever ❤️</h1>
+
  </div>
- <button class="primary" onclick="go(6)">අපේ මතක බලමු 📸</button>
+
+ <button class="primary" onclick="go(6)">අපේ Photos බලමු 📸</button>
 </section>
 
-<!-- 6. PHOTOS AND VIDEO -->
+<!-- PAGE 6 - PHOTOS AND VIDEO -->
 <section class="screen" id="s6">
+
  <div class="heart">📸</div>
+
  <h1>අපේ ලස්සන මතක ❤️</h1>
+
  <div class="card">
-  <p>මේ හැම පින්තූරයකම මට වටින මතකයක් තියෙනවා. 🥺</p>
+
+  <p>මේ මතක හැමදාමත් මගේ හිතේ තියේවි. 🥺</p>
 
   <div class="gallery">
+
    <img src="IMG-20261104-WA0007.jpg" alt="අපේ මතකය 1">
+
    <img src="IMG-20261129-WA0019.jpg" alt="අපේ මතකය 2">
+
    <img src="IMG-20261204-WA0017.jpg" alt="අපේ මතකය 3">
-   <img src="IMG-20261204-WA0103.jpg" alt="අපේ මතකය 4">
+
   </div>
 
   <h2>අපේ පුංචි Video එක 🎬</h2>
 
   <video controls playsinline preload="metadata">
    <source src="2026-11-27-100231722.mp4" type="video/mp4">
-   Video එක Play කරන්න බැහැ.
+   ඔයාගේ Browser එකට මේ Video එක Play කරන්න බැහැ.
   </video>
+
  </div>
+
  <button class="primary" onclick="go(7)">අන්තිම Surprise එක 💗</button>
 </section>
 
-<!-- 7. FINAL -->
+<!-- PAGE 7 -->
 <section class="screen" id="s7">
+
  <div class="heart">💍</div>
+
  <h1 class="glow">මගේ වදිරීට...</h1>
+
  <div class="card">
+
   <h2>ඔයා මගේ ජීවිතේ ලස්සනම තෑග්ගක්. ❤️</h2>
+
   <p>
    අදත්, හෙටත්, හැමදාමත්
    ඔයා සතුටින් ඉන්නවා දකින්න මට ඕනේ.
 
-   මගේ හිතේ තියෙන ආදරේ වචනවලින් කියලා ඉවර කරන්න බැහැ.
+   මගේ හිතේ තියෙන ආදරේ
+   වචනවලින් කියලා ඉවර කරන්න බැහැ.
 
-   ආදරෙයි චතුනි... ගොඩක් ආදරෙයි! 🥹❤️
+   ආදරෙයි චතුනි...
+   ගොඩක් ආදරෙයි! 🥹❤️
   </p>
+
   <h1>Vibath ❤️ Chatuni</h1>
+
   <div class="heart">💞</div>
+
+  <p>My Love... My Happiness... My Everything 🌹</p>
+
  </div>
+
  <button onclick="go(1)">ආයෙත් මුලට යමු 🔄</button>
 </section>
 
 <script>
+
+/* PAGE NAVIGATION */
+
 function go(n){
+
  document.querySelectorAll('.screen').forEach(s=>{
   s.classList.remove('active');
  });
+
  document.getElementById('s'+n).classList.add('active');
- window.scrollTo(0,0);
- if(n===5)startFireworks();
+
+ window.scrollTo({top:0,behavior:'smooth'});
+
+ if(n===5) startFireworks();
+
 }
 
-function revealGift(){
- document.getElementById('giftText').innerHTML=
- '🎉 Surprise! මගේ හදවතේ ඉන්නේ ඔයා විතරයි මගේ වදිරී! ❤️🌹';
+/* START MUSIC ON FIRST TOUCH */
+
+const music=document.getElementById('music');
+let musicPlaying=false;
+
+function startLove(){
+
+ music.play().then(()=>{
+  musicPlaying=true;
+  updateMusic();
+ }).catch(()=>{
+  document.getElementById('musicStatus').innerText=
+  '🎵 Music Button එක නැවත ඔබන්න';
+ });
+
+ go(2);
 }
+
+function toggleMusic(){
+
+ if(musicPlaying){
+
+  music.pause();
+  musicPlaying=false;
+
+ }else{
+
+  music.play().then(()=>{
+   musicPlaying=true;
+   updateMusic();
+  }).catch(()=>{
+   document.getElementById('musicStatus').innerText=
+   'Song එක Load වුණාද බලන්න';
+  });
+
+ }
+
+ updateMusic();
+}
+
+function updateMusic(){
+
+ const button=document.getElementById('musicButton');
+ const status=document.getElementById('musicStatus');
+
+ if(musicPlaying){
+  button.innerText='🔊 Music ON';
+  status.innerText='🎵 Playing Love Song';
+ }else{
+  button.innerText='🔇 Music OFF';
+  status.innerText='🎵 Music Paused';
+ }
+}
+
+music.addEventListener('ended',()=>{
+ musicPlaying=false;
+ updateMusic();
+});
+
+/* GIFT OPENING */
+
+function openGift(){
+
+ document.getElementById('giftText').innerHTML=
+ '🎉 මගේ හදවතේ ඉන්නේ ඔයා විතරයි මගේ වදිරී! ❤️🌹';
+
+ burst(window.innerWidth/2,window.innerHeight/2);
+}
+
+/* YES / NO GAME */
 
 function moveNo(){
+
  const b=document.getElementById('noBtn');
- const x=Math.random()*140-70;
- const y=Math.random()*90-45;
+
+ const x=Math.random()*150-75;
+ const y=Math.random()*100-50;
+
  b.style.transform=`translate(${x}px,${y}px)`;
+
  document.getElementById('answer').innerText=
  'අනේ ඔය බොරු නේද? 😂❤️';
 }
 
 function yesAnswer(){
+
  document.getElementById('answer').innerText=
  'මමත් ඔයාට ගොඩක් ආදරෙයි මගේ වදිරී! 🥹❤️';
- setTimeout(()=>go(5),1300);
+
+ burst(window.innerWidth/2,window.innerHeight/2);
+
+ setTimeout(()=>go(5),1400);
 }
 
-let musicOn=false;
-function toggleMusic(){
- const m=document.getElementById('music');
- if(!musicOn){
-  m.play().then(()=>musicOn=true).catch(()=>{
-   alert('Music එක Play කරන්න නැවත උත්සාහ කරන්න.');
-  });
- }else{
-  m.pause();
-  musicOn=false;
- }
-}
+/* FLOATING HEARTS AND ROSE PETALS */
 
-// Falling hearts and rose petals
-const symbols=['❤️','💕','🌹','💗','🌸','💖'];
+const symbols=['❤️','💕','🌹','💗','🌸','💖','✨'];
+
 function createFalling(){
- const el=document.createElement('div');
- el.className='floating';
- el.innerText=symbols[Math.floor(Math.random()*symbols.length)];
- el.style.left=Math.random()*100+'vw';
- el.style.fontSize=(16+Math.random()*20)+'px';
- el.style.animationDuration=(5+Math.random()*6)+'s';
- document.body.appendChild(el);
- setTimeout(()=>el.remove(),11000);
-}
-setInterval(createFalling,550);
 
-// Fireworks
+ const el=document.createElement('div');
+
+ el.className='floating';
+
+ el.innerText=symbols[
+  Math.floor(Math.random()*symbols.length)
+ ];
+
+ el.style.left=Math.random()*100+'vw';
+
+ el.style.fontSize=(16+Math.random()*23)+'px';
+
+ el.style.animationDuration=(5+Math.random()*6)+'s';
+
+ document.body.appendChild(el);
+
+ setTimeout(()=>el.remove(),12000);
+}
+
+setInterval(createFalling,450);
+
+/* FIREWORKS */
+
 const canvas=document.getElementById('fireworks');
 const ctx=canvas.getContext('2d');
+
 let particles=[];
 
 function resizeCanvas(){
+
  canvas.width=window.innerWidth;
  canvas.height=window.innerHeight;
+
 }
+
 resizeCanvas();
+
 window.addEventListener('resize',resizeCanvas);
 
 function burst(x,y){
- for(let i=0;i<55;i++){
+
+ for(let i=0;i<65;i++){
+
   const angle=Math.random()*Math.PI*2;
   const speed=1+Math.random()*5;
+
   particles.push({
-   x,y,
+
+   x:x,
+   y:y,
+
    vx:Math.cos(angle)*speed,
    vy:Math.sin(angle)*speed,
-   life:70,
-   size:2+Math.random()*3
+
+   life:75,
+   size:2+Math.random()*3,
+   color:Math.random()*360
+
   });
+
  }
+
 }
 
 function startFireworks(){
- for(let i=0;i<7;i++){
+
+ for(let i=0;i<8;i++){
+
   setTimeout(()=>{
-   burst(Math.random()*canvas.width,
-   Math.random()*canvas.height*.6);
-  },i*350);
+
+   burst(
+    Math.random()*canvas.width,
+    Math.random()*canvas.height*.65
+   );
+
+  },i*400);
+
  }
+
 }
 
 function animateFireworks(){
+
  ctx.clearRect(0,0,canvas.width,canvas.height);
+
  for(let i=particles.length-1;i>=0;i--){
+
   const p=particles[i];
+
   p.x+=p.vx;
   p.y+=p.vy;
   p.vy+=.035;
   p.life--;
+
   ctx.beginPath();
+
   ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
-  ctx.fillStyle=`hsla(${Math.random()*360},100%,70%,${p.life/70})`;
+
+  ctx.fillStyle=
+  `hsla(${p.color},100%,70%,${p.life/75})`;
+
   ctx.fill();
-  if(p.life<=0)particles.splice(i,1);
+
+  if(p.life<=0){
+   particles.splice(i,1);
+  }
+
  }
+
  requestAnimationFrame(animateFireworks);
+
 }
+
 animateFireworks();
+
 </script>
+
 </body>
 </html>
